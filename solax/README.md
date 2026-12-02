@@ -29,10 +29,40 @@ browser reaches it (`http://<this machine>:8098/`).
 
 `Gleanvolt__Token` is optional. Without it the plugin asks to be paired, and you accept it in Gleanvolt (see "Set it up"). Set it, or `--Gleanvolt:Token=<token>` for the zip, only to use a token you made on Gleanvolt's Settings → Plugins.
 
+### Debian, Ubuntu, Raspberry Pi OS (.deb)
+
+```sh
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh | sudo sh -s solax
+```
+
+This installs the newest `gleanvolt-plugin-solax` package and starts its systemd service at once (amd64 and arm64). Run
+it again to upgrade. Without the one-liner, download `gleanvolt-plugin-solax_<version>_arm64.deb` (or `amd64`) from the
+[releases](https://github.com/mpospisil/gleanvolt-chargers/releases) and run `sudo apt install ./gleanvolt-plugin-solax_<version>_arm64.deb`.
+
+The page is on port 8098. The service then waits to be accepted under Gleanvolt's **Settings → Plugins** (see "Set it up").
+Settings are in `/etc/gleanvolt-plugin-solax/plugin.env`; the detected page address is in `page-url.env` beside it, and
+`plugin.env` overrides it. Data is in `/var/lib/gleanvolt-plugin-solax`. Check it with
+`systemctl status gleanvolt-plugin-solax` and `journalctl -u gleanvolt-plugin-solax`.
+
+Only one charger plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
+copy of a charger plugin is running.
+
+### Windows (winget)
+
+```sh
+winget install MartinPospisil.Gleanvolt.Plugin.Solax
+```
+
+Then run `gleanvolt-plugin-solax` in a terminal. It stops when the window closes. It keeps its settings in a `data`
+folder in the directory it is started from, so start it from the same folder each time, or pass
+`--DataDirectory=<path>`. winget has it once the plugin's first submission is accepted; until then use the zip. Only one
+charger plugin runs at a time.
+
 ### From the zip (Windows, Linux)
 
-Download `gleanvolt-plugin-solax-<version>-<platform>.zip` from the
-[releases](https://github.com/mpospisil/gleanvolt-chargers/releases), unpack it, and run:
+Download `gleanvolt-plugin-solax-<version>-<platform>.zip` (`win-x64`, `linux-x64` or `linux-arm64`) from the
+[releases](https://github.com/mpospisil/gleanvolt-chargers/releases) and unpack it. It holds one folder named for the
+platform, such as `linux-arm64/`; run from inside it:
 
 ```sh
 ./Gleanvolt.Plugin.Solax --Gleanvolt:Endpoint=http://localhost:8090
