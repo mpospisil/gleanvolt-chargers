@@ -80,6 +80,9 @@ Push a tag `<name>-v<version>`, such as `solax-v1.0.1`. To try everything withou
 gh workflow run release.yml -f tag=<name>-v<version> -f dry-run=true
 ```
 
+A dry run builds the branch it is dispatched on; the tag only names the plugin and version, so it need not exist yet.
+A dispatch without `dry-run` rebuilds the existing tag.
+
 The secrets are `RELEASE_TAG_TOKEN` and `WINGET_TOKEN`. A plugin goes on winget once its first manual submission is
 merged and `"winget": true` is set in its row of `plugins.json`.
 
