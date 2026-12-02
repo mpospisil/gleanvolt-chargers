@@ -1,6 +1,6 @@
 [
-  { "name": "solax",  "project": "Solax",  "section": "Solax",  "port": 8098 },
-  { "name": "huawei", "project": "Huawei", "section": "Huawei", "port": 8099 },
-  { "name": "goe",    "project": "GoE",    "section": "Goe",    "port": 8100 },
-  { "name": "shelly", "project": "Shelly", "section": "Shelly", "port": 8097 }
+  { "name": "solax", "project": "Solax", "section": "Solax", "port": 8098, "kind": "charger", "winget": false },
+  { "name": "huawei", "project": "Huawei", "section": "Huawei", "port": 8099, "kind": "charger", "winget": false },
+  { "name": "goe", "project": "GoE", "section": "Goe", "port": 8100, "kind": "charger", "winget": false },
+  { "name": "shelly", "project": "Shelly", "section": "Shelly", "port": 8097, "kind": "charger", "winget": false }
 ]

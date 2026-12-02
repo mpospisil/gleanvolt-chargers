@@ -12,8 +12,10 @@ commands the charger. A charger fix ships here, without a Gleanvolt release.
 | [go-e](goe/README.md) | go-e Charger V3+ | HTTP API v2 | `ghcr.io/mpospisil/gleanvolt-plugin-goe` | 8100 |
 | [Shelly](shelly/README.md) | Shelly TopAC (EVE01-11R) | Gen2 RPC | `ghcr.io/mpospisil/gleanvolt-plugin-shelly` | 8097 |
 
-Each runs from its image (`linux/amd64`, `linux/arm64`) or from a self-contained zip (`win-x64`, `linux-x64`,
-`linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `solax-v1.0.0`. Gleanvolt 1.3.3 or later for pairing
+Each is released on its own, by a tag `<name>-v<version>` such as `solax-v1.0.0`, through
+[gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
+`linux/arm64`), a `.deb` (amd64, arm64), a winget package and a self-contained zip (`win-x64`, `linux-x64`,
+`linux-arm64`). Each folder's README says how to run it. Gleanvolt 1.3.3 or later for pairing
 (charger contract 1.1).
 
 ## Layout: a solution per charger
@@ -69,6 +71,17 @@ done
 ```
 
 An image, from the repository root: `docker build -f docker/Dockerfile --build-arg PLUGIN=Solax --build-arg PORT=8098 .`
+
+## Releasing
+
+Push a tag `<name>-v<version>`, such as `solax-v1.0.1`. To try everything without publishing:
+
+```sh
+gh workflow run release.yml -f tag=<name>-v<version> -f dry-run=true
+```
+
+The secrets are `RELEASE_TAG_TOKEN` and `WINGET_TOKEN`. A plugin goes on winget once its first manual submission is
+merged and `"winget": true` is set in its row of `plugins.json`.
 
 ## Licence
 
