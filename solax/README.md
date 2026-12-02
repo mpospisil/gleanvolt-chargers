@@ -54,8 +54,7 @@ winget install MartinPospisil.Gleanvolt.Plugin.Solax
 ```
 
 Then run `gleanvolt-plugin-solax` in a terminal. It stops when the window closes. It keeps its settings in a `data`
-folder in the directory it is started from, so start it from the same folder each time, or pass
-`--DataDirectory=<path>`. winget has it once the plugin's first submission is accepted; until then use the zip. Only one
+folder beside the program, wherever it is started from, or wherever `--DataDirectory=<path>` points. winget has it once the plugin's first submission is accepted; until then use the zip. Only one
 charger plugin runs at a time.
 
 ### From the zip (Windows, Linux)
