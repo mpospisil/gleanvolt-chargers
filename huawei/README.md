@@ -9,7 +9,7 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 
 - **Modbus TCP on** in FusionSolar (the charger's commissioning page); it is off by default.
 - A **fixed address** in your router.
-- **Gleanvolt 1.3.3 or later**, which pairs with the plugin.
+- **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
 ## Run it
 
