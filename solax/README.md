@@ -10,7 +10,7 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 - **Modbus TCP on** in the charger's settings, on port 502 (unit 1 by default).
 - **Unlinked from the inverter's own "Green"/"ECO" charging**, so only Gleanvolt drives it.
 - A **fixed address** in your router.
-- **Gleanvolt 1.3.3 or later**, which pairs with the plugin.
+- **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
 ## Run it
 

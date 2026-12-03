@@ -10,7 +10,7 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 - A **fixed address** in your router.
 - **Auto balance off** if you use Shelly EM load management: it lowers the current on its own and works against Gleanvolt.
 - Authentication may stay on: enter the password set in the Shelly app on the plugin's page.
-- **Gleanvolt 1.3.3 or later**, which pairs with the plugin.
+- **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
 ## Run it
 

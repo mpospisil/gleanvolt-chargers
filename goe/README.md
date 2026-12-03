@@ -9,7 +9,7 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 
 - **The local HTTP API v2 on** in the go-e app (Internet → Advanced settings); it is off by default. Older units speak only API v1, which this does not.
 - A **fixed address** in your router.
-- **Gleanvolt 1.3.3 or later**, which pairs with the plugin.
+- **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
 ## Run it
 
