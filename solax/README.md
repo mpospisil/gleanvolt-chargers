@@ -42,7 +42,8 @@ it again to upgrade. Without the one-liner, download `gleanvolt-plugin-solax_<ve
 The page is on port 8098. The service then waits to be accepted under Gleanvolt's **Settings → Plugins** (see "Set it up").
 Settings are in `/etc/gleanvolt-plugin-solax/plugin.env`; the detected page address is in `page-url.env` beside it, and
 `plugin.env` overrides it. Data is in `/var/lib/gleanvolt-plugin-solax`. Check it with
-`systemctl status gleanvolt-plugin-solax` and `journalctl -u gleanvolt-plugin-solax`.
+`systemctl status gleanvolt-plugin-solax` and `journalctl -u gleanvolt-plugin-solax`. The page's own requests aren't logged; to log them too, add
+`Logging__LogLevel__Microsoft=Information` to `plugin.env` and restart the service.
 
 Only one charger plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
 copy of a charger plugin is running.
