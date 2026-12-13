@@ -5,10 +5,22 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 
 **The reference charger.** Gleanvolt's built-in driver has run an X3-HAC since 1.0; this plugin is that driver, ported. Until a site has run it for a while, try it in `ChargeControl:DryRun` first.
 
+## Models
+
+| Model | Status | Notes |
+|---|---|---|
+| [X1/X3-HAC](https://www.solaxpower.com/our-products/smart-ev-charger-g2.html) | **Verified** | The reference installation |
+| X1-HAC, X3-HAC, X1-HAC-S, X3-HAC-S, A1-HAC, J1-HAC, C1-HAC, C3-HAC (4.6, 7.2, 11 and 22 kW) | Expected | The same registers as the reference |
+| [X1-EVC 7 kW, X3-EVC 11 and 22 kW](https://www.solaxpower.com/our-products/smart-ev-charger.html) | Expected | Early units were reported with Modbus TCP closed |
+
 ## Before you start
 
+
 - **Modbus TCP on** in the charger's settings, on port 502 (unit 1 by default).
-- **Unlinked from the inverter's own "Green"/"ECO" charging**, so only Gleanvolt drives it.
+- **Unlinked from the inverter's own "Green"/"ECO" charging**, so only Gleanvolt drives it. Not through a SolaX
+  Datahub, and not in parallel mode.
+- **Only one program controls it.** The charger drops a second Modbus connection, so a charger that evcc or Home
+  Assistant controls has to be handed over to the plugin, not shared.
 - A **fixed address** in your router.
 - **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 

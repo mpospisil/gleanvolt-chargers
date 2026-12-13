@@ -8,6 +8,7 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 ## Before you start
 
 - **The local HTTP API v2 on** in the go-e app (Internet → Advanced settings); it is off by default. Older units speak only API v1, which this does not.
+- **The app's own solar charging ("Eco" mode) off**: Gleanvolt does that job now. Phase switching stays the go-e's own.
 - A **fixed address** in your router.
 - **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
