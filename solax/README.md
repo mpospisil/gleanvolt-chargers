@@ -15,7 +15,6 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 
 ## Before you start
 
-
 - **Modbus TCP on** in the charger's settings, on port 502 (unit 1 by default).
 - **Unlinked from the inverter's own "Green"/"ECO" charging**, so only Gleanvolt drives it. Not through a SolaX
   Datahub, and not in parallel mode.
