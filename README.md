@@ -1,16 +1,49 @@
 # Gleanvolt charger plugins
 
-The EV charger plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller. In
-Gleanvolt every charger is a plugin: a small program for one charger family, with its own page for the charger's
-address and settings, that connects to Gleanvolt and asks to be paired. Gleanvolt decides; the plugin reads and
-commands the charger. A charger fix ships here, without a Gleanvolt release.
+[Gleanvolt](https://github.com/mpospisil/gleanvolt) charges an electric car from your own solar power. It drives your
+EV charger through a **plugin**: a small program for one charger family. The plugin reads the charger and sets its
+current when Gleanvolt asks; Gleanvolt decides how fast the car charges. This repository holds the charger plugins,
+and a charger fix ships here without a Gleanvolt release.
 
-| Plugin | Chargers | Over | Image | Page |
-|---|---|---|---|---|
-| [SolaX](solax/README.md) | X1/X3-HAC, X1/X3-EVC | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-solax` | 8098 |
-| [Huawei](huawei/README.md) | SCharger-7KS-S0, SCharger-22KT-S0 | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-huawei` | 8099 |
-| [go-e](goe/README.md) | go-e Charger V3+ | HTTP API v2 | `ghcr.io/mpospisil/gleanvolt-plugin-goe` | 8100 |
-| [Shelly](shelly/README.md) | Shelly TopAC (EVE01-11R) | Gen2 RPC | `ghcr.io/mpospisil/gleanvolt-plugin-shelly` | 8097 |
+## The plugins
+
+Each plugin's README is its setup page: the models, what to turn on in the charger, and how to start the plugin.
+
+| Plugin | Chargers | Status |
+|---|---|---|
+| [go-e](goe/README.md) | go-e Charger Gemini, Gemini flex, HOMEfix, HOME+ (hardware V3 or later) | Expected |
+| [Huawei](huawei/README.md) | SCharger-7KS-S0, SCharger-22KT-S0 | Expected |
+| [Shelly](shelly/README.md) | Shelly TopAC Portable EV Charger (EVE01-11R) | Expected |
+| [SolaX](solax/README.md) | X1/X3-HAC, X1/X3-EVC | **Verified** on the X1/X3-HAC; the others expected |
+
+**Verified** means run on a real installation; **expected** means built from the manufacturer's documentation and
+not yet run on one. One charger per installation.
+
+## Plugins by other authors
+
+| Plugin | Chargers | Repository |
+|---|---|---|
+
+None yet. Wrote one in your own repository? [Open an issue](https://github.com/mpospisil/gleanvolt-chargers/issues)
+to have it listed here.
+
+## Your charger isn't here?
+
+You can add it. In .NET, start from the plugin here that is closest to yours (Modbus, HTTP or RPC). An AI agent such
+as Claude Code can do that work with you; a skill for chargers is coming, like the one for inverters.
+[Add your own device](https://mpospisil.github.io/gleanvolt/latest/en/devices/add-your-own/) in Gleanvolt's manual has
+the steps. Then hand it in as a pull request here: it is reviewed and released with the others.
+
+## Images and pages
+
+| Plugin | Over | Image | Page |
+|---|---|---|---|
+| goe | HTTP API v2 | `ghcr.io/mpospisil/gleanvolt-plugin-goe` | 8100 |
+| huawei | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-huawei` | 8099 |
+| shelly | Gen2 RPC | `ghcr.io/mpospisil/gleanvolt-plugin-shelly` | 8097 |
+| solax | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-solax` | 8098 |
+
+The plugin's name is also its compose profile and its name in Gleanvolt's `GLEANVOLT_PLUGINS`.
 
 Each is released on its own, by a tag `<name>-v<version>` such as `solax-v1.0.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,

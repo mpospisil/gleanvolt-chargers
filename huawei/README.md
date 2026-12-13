@@ -7,7 +7,9 @@ and how fast the car charges, and this plugin reads and commands the charger. MI
 
 ## Before you start
 
-- **Modbus TCP on** in FusionSolar (the charger's commissioning page); it is off by default.
+- **Modbus TCP on** in the FusionSolar app: the charger's commissioning page, **Settings → Communication
+  configuration**. It is off by default.
+- **Behind an EMMA**, the EMMA manages the charger: keep Gleanvolt in dry run until a recording shows a clean hand-over.
 - A **fixed address** in your router.
 - **Gleanvolt 1.4.0 or later**, which pairs with the plugin.
 
