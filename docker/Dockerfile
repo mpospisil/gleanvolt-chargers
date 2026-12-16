@@ -7,7 +7,7 @@
 #   docker build --platform linux/arm64 -f docker/Dockerfile \
 #       --build-arg PLUGIN=Solax --build-arg PORT=8098 -t gleanvolt-plugin-solax .
 #
-# PLUGIN is the project's suffix (Solax, Huawei, GoE, Shelly), PORT its page's.
+# PLUGIN is the project's suffix (Solax, Huawei, GoE, Shelly, Alfen), PORT its page's.
 
 ARG DOTNET_VERSION=10.0
 

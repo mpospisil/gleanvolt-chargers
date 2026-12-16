@@ -1,0 +1,60 @@
+@page "/"
+@implements IDisposable
+@inject AlfenCharger Charger
+@inject AlfenSearch Search
+
+@*
+    The Alfen plugin's page: the shared frame, with the station's Mode 3 state, the applied maximum, the safe current
+    and the time left before it falls back to it, and the model, under the reading; then the phases, which set what the
+    plugin says the charger can do, its address and port, and the search.
+*@
+
+<PluginFrame>
+    <ChildContent>
+        <dl id="alfen">
+            <dt>@PageText.Mode3State</dt>
+            <dd id="mode3">@(Charger.LastStatus?.Mode3State is { Length: > 0 } state ? state : SharedText.NotSaid.ToString())</dd>
+            <dt>@PageText.AppliedMax</dt>
+            <dd id="applied-max">@Amps(Charger.LastStatus?.AppliedMaxAmps)</dd>
+            <dt>@PageText.SafeCurrent</dt>
+            <dd id="safe-current">@Amps(Charger.LastStatus?.SafeAmps)</dd>
+            <dt>@PageText.ValidFor</dt>
+            <dd id="valid-for">@(Charger.LastStatus is { } status ? $"{status.RemainingValidSeconds} s" : SharedText.NotSaid.ToString())</dd>
+            <dt>@PageText.Model</dt>
+            <dd id="model">@(Charger.Identity is { } identity ? AlfenCharger.Describe(identity) : SharedText.NotSaid.ToString())</dd>
+        </dl>
+    </ChildContent>
+    <Settings>
+        <section id="phases-section">
+            <h2>@SharedText.Phases</h2>
+            <p class="muted">@PageText.PhasesIntro</p>
+            <select id="phases" value="@Charger.Phases" @onchange="SetPhases">
+                <option value="3">@PageText.ThreePhases</option>
+                <option value="1">@PageText.OnePhase</option>
+            </select>
+        </section>
+
+        <AddressSection Check="CheckAsync" PortHint="@PageText.PortHint" />
+        <SearchSection Find="Search.FindAsync" />
+    </Settings>
+</PluginFrame>
+
+@code {
+    protected override void OnInitialized() => Charger.Changed += Refresh;
+
+    public void Dispose() => Charger.Changed -= Refresh;
+
+    // The viewer's culture, for the renders the charger's poll asks for from its own thread.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private static string Amps(double? amps) =>
+        amps is { } value ? $"{value.ToString("0.#", CultureInfo.CurrentCulture)} A" : SharedText.NotSaid.ToString();
+
+    private Task<string> CheckAsync(DeviceAddress address, byte? unitId) =>
+        Charger.CheckAsync(address, unitId ?? AlfenRegisters.SocketUnit, CancellationToken.None);
+
+    // Sent in the next hello: Gleanvolt checks its charge control against it then.
+    private void SetPhases(ChangeEventArgs change) => Charger.SetPhases(change.Value?.ToString() == "1" ? "1" : "3");
+}

@@ -33,7 +33,10 @@ verifying a map like this against real firmware is the substantial work, and the
 nothing to honour.
 
 The Huawei SCharger's registers are from Huawei's own SCharger Modbus interface definition; the go-e's keys from go-e's
-published API v2 documentation; the Shelly TopAC's components from Shelly's API documentation.
+published API v2 documentation; the Shelly TopAC's components from Shelly's API documentation. The Alfen Eve's
+registers are from Alfen's own *Modbus for ACE* configuration guide (version 1.0, 05/2025); where that guide contradicts
+itself (the word order, the address offset), the plugin follows what evcc's Alfen charger (`charger/alfen.go`) uses on
+real stations. Only those facts were compared: no code was taken from evcc, whose charger is not under an open licence.
 
 ## The .NET platform and the container base images
 

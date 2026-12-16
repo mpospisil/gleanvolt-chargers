@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mode3State" xml:space="preserve"><value>Mode 3 state</value></data>
+  <data name="AppliedMax" xml:space="preserve"><value>Applied maximum</value></data>
+  <data name="SafeCurrent" xml:space="preserve"><value>Safe current</value></data>
+  <data name="ValidFor" xml:space="preserve"><value>Setpoint valid for</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="PhasesIntro" xml:space="preserve"><value>What the charger supplies: three phases, or one on a single-phase model or connection. Gleanvolt checks its charge control against it when the plugin next connects; restart the plugin after a change.</value></data>
+  <data name="ThreePhases" xml:space="preserve"><value>Three phases</value></data>
+  <data name="OnePhase" xml:space="preserve"><value>One phase</value></data>
+  <data name="PortHint" xml:space="preserve"><value>Modbus TCP: 502, on the charger's wired network connection.</value></data>
+  <data name="RefreshFailed" xml:space="preserve"><value>The charger reads, but refused the setpoint: {0}. Check that Active Load Balancing's data source is "Energy Management System" and that writing maximum currents is allowed.</value></data>
+</root>

@@ -1,5 +1,9 @@
 <Solution>
   <!-- Every charger at once, for CI. Each charger also has a solution of its own in its folder. -->
+  <Folder Name="/alfen/">
+    <Project Path="alfen/src/Gleanvolt.Plugin.Alfen/Gleanvolt.Plugin.Alfen.csproj" />
+    <Project Path="alfen/tests/Gleanvolt.Plugin.Alfen.Tests/Gleanvolt.Plugin.Alfen.Tests.csproj" />
+  </Folder>
   <Folder Name="/goe/">
     <Project Path="goe/src/Gleanvolt.Plugin.GoE/Gleanvolt.Plugin.GoE.csproj" />
     <Project Path="goe/tests/Gleanvolt.Plugin.GoE.Tests/Gleanvolt.Plugin.GoE.Tests.csproj" />
