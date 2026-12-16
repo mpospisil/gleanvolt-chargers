@@ -11,6 +11,7 @@ Each plugin's README is its setup page: the models, what to turn on in the charg
 
 | Plugin | Chargers | Status |
 |---|---|---|
+| [Alfen](alfen/README.md) | Eve Single Pro-line (NG9xx), with the Active Load Balancing licence | Expected |
 | [go-e](goe/README.md) | go-e Charger Gemini, Gemini flex, HOMEfix, HOME+ (hardware V3 or later) | Expected |
 | [Huawei](huawei/README.md) | SCharger-7KS-S0, SCharger-22KT-S0 | Expected |
 | [Shelly](shelly/README.md) | Shelly TopAC Portable EV Charger (EVE01-11R) | Expected |
@@ -38,6 +39,7 @@ the steps. Then hand it in as a pull request here: it is reviewed and released w
 
 | Plugin | Over | Image | Page |
 |---|---|---|---|
+| alfen | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-alfen` | 8111 |
 | goe | HTTP API v2 | `ghcr.io/mpospisil/gleanvolt-plugin-goe` | 8100 |
 | huawei | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-huawei` | 8099 |
 | shelly | Gen2 RPC | `ghcr.io/mpospisil/gleanvolt-plugin-shelly` | 8097 |
