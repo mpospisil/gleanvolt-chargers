@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mode3State" xml:space="preserve"><value>Stav Mode 3</value></data>
+  <data name="AppliedMax" xml:space="preserve"><value>Použité maximum</value></data>
+  <data name="SafeCurrent" xml:space="preserve"><value>Bezpečný proud</value></data>
+  <data name="ValidFor" xml:space="preserve"><value>Nastavení platí ještě</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="PhasesIntro" xml:space="preserve"><value>Kolik fází nabíječka dodává: tři, nebo jednu u jednofázového modelu či připojení. Gleanvolt podle toho zkontroluje řízení nabíjení, až se plugin příště připojí; po změně plugin restartujte.</value></data>
+  <data name="ThreePhases" xml:space="preserve"><value>Tři fáze</value></data>
+  <data name="OnePhase" xml:space="preserve"><value>Jedna fáze</value></data>
+  <data name="PortHint" xml:space="preserve"><value>Modbus TCP: 502, na kabelovém síťovém připojení nabíječky.</value></data>
+  <data name="RefreshFailed" xml:space="preserve"><value>Nabíječka se čte, ale nastavení proudu odmítla: {0}. Zkontrolujte, že zdroj dat Active Load Balancing je „Energy Management System“ a že je povolen zápis maximálních proudů.</value></data>
+</root>

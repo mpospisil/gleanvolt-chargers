@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Alfen's Eve Single Pro-line (the NG9xx platform) as a Gleanvolt charger plugin, over Modbus TCP, on the MIT
+    Gleanvolt.Modbus client. Written from Alfen's "Modbus for ACE" configuration guide; expected, not yet run on one.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-alfen</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The charger plugin host, from nuget.org: everything but the device. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Chargers.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.Alfen.Tests" />
+  </ItemGroup>
+
+</Project>
